@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqList from '../../components/FaqList.astro';
+import { siteConfig } from '../../site.config';
+import { getFaqs } from '../../lib/content';
+if (!siteConfig.features.faq) return Astro.rewrite('/404');
+const faqs = await getFaqs();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.data.question,
+    acceptedAnswer: { '@type': 'Answer', text: (f.body ?? '').trim() },
+  })),
+};
+---
+<Layout title="Frequently asked questions" description={`Answers to common questions about ${siteConfig.name}.`} jsonLd={jsonLd}>
+  <div class="wrap">
+    <h1>Frequently asked questions</h1>
+    <FaqList />
+  </div>
+</Layout>

@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/content';
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+---
+<article class="post-card">
+  <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+  <p class="meta">
+    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+    · {post.data.author}{post.data.guest && <span class="badge">Guest post</span>}
+  </p>
+  <p>{post.data.description}</p>
+</article>

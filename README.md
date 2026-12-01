@@ -1,0 +1,49 @@
+# Stoic Peak Tech site template
+
+An Astro + TypeScript starter for small-business sites, with an FAQ and a blog built on content collections. The live demo ("Fieldstone Studio", a fictional craft studio) is at https://demo.stoicpeaktech.com.
+
+## Quick start
+
+```sh
+npm install
+npm run dev      # local preview
+npm run check    # type check
+npm run build    # output in dist/
+```
+
+Requires Node 22.23.4 or newer.
+
+## Make it a client site
+
+1. **Identity:** edit `src/site.config.ts` (name, tagline, description, production `url`, email).
+2. **Look:** edit the variables in `src/styles/theme.css` (colors, fonts, radius, widths). Nothing else needs to change for a reskin.
+3. **Go live:** set `demo: false` in `src/site.config.ts`. That removes the demo banner and the `noindex` tag, and makes `robots.txt` allow crawling and list the sitemap.
+4. **Domain:** replace `public/CNAME` with the client's domain.
+5. **Content:** replace the sample files in `src/content/faq` and `src/content/blog`, and rewrite `src/pages/index.astro`.
+
+## Feature toggles
+
+`features.faq` and `features.blog` in `src/site.config.ts` hide each feature from the navigation, home page and sitemap. To remove one fully, also delete its folder in `src/pages` and `src/content`.
+
+## Writing content
+
+**FAQ:** one Markdown file per question in `src/content/faq`. Front matter: `question`, `order`, optional `category`. The body is the answer. The FAQ page includes `FAQPage` structured data.
+
+**Blog:** one Markdown file per post in `src/content/blog`. Front matter: `title`, `description`, `date`, optional `author`, `guest`, `draft`, `tags`, `updated`.
+
+- `guest: true` shows a "Guest post" label.
+- `draft: true` keeps the post out of the site, sitemap and search results. Approving a post means flipping `draft` to `false`.
+
+Blog posts include `BlogPosting` structured data.
+
+## Deploying (GitHub Pages)
+
+The workflow in `.github/workflows/deploy.yml` builds and deploys on every push to `main`.
+
+1. Settings → Pages → Source: **GitHub Actions**.
+2. After the first deploy, re-enter the custom domain in Settings → Pages and tick Enforce HTTPS (the Actions deploy clears it once).
+3. Point a `CNAME` DNS record for the (sub)domain at `stoic-peak-tech.github.io`.
+
+## Roadmap
+
+Phase 2 adds a submit-and-approve flow so guests can submit posts for review and the owner can approve them and edit the FAQ without touching code.

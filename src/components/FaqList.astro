@@ -1,0 +1,14 @@
+---
+import { render } from 'astro:content';
+import { getFaqs } from '../lib/content';
+const faqs = await getFaqs();
+const items = await Promise.all(faqs.map(async (f) => ({ id: f.id, q: f.data.question, ...(await render(f)) })));
+---
+<div class="faq-list">
+  {items.map((i) => (
+    <details>
+      <summary>{i.q}</summary>
+      <div class="faq-answer"><i.Content /></div>
+    </details>
+  ))}
+</div>
