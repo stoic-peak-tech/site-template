@@ -1,0 +1,22 @@
+---
+import { siteConfig } from '../site.config';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Home', show: true },
+  { href: '/faq/', label: 'FAQ', show: siteConfig.features.faq },
+  { href: '/blog/', label: 'Blog', show: siteConfig.features.blog },
+].filter((n) => n.show);
+const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">{siteConfig.name}</a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={active(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

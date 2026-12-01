@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PostCard from '../components/PostCard.astro';
+import { siteConfig } from '../site.config';
+import { getPosts } from '../lib/content';
+const latest = siteConfig.features.blog ? (await getPosts()).slice(0, 2) : [];
+---
+<Layout>
+  <div class="wrap">
+    <section class="hero">
+      <h1>{siteConfig.name}</h1>
+      <p>Small classes in pottery, weaving, and woodworking, for people who want to make something with their hands.</p>
+      <p>
+        {siteConfig.features.faq && <a class="btn" href="/faq/">Read the FAQ</a>}
+      </p>
+    </section>
+    {latest.length > 0 && (
+      <section>
+        <h2>From the blog</h2>
+        <div class="cards">{latest.map((p) => <PostCard post={p} />)}</div>
+        <p><a href="/blog/">All posts</a></p>
+      </section>
+    )}
+  </div>
+</Layout>

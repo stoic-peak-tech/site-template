@@ -1,0 +1,9 @@
+---
+import { siteConfig } from '../site.config';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span id="year">{new Date().getFullYear()}</span> {siteConfig.name}. <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
+    <p class="credit"><a href={siteConfig.credit.href} rel="author">{siteConfig.credit.text}</a></p>
+  </div>
+</footer>

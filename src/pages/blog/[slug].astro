@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../site.config';
+import { getPosts, formatDate } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  if (!siteConfig.features.blog) return [];
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const url = new URL(`/blog/${post.id}/`, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: (post.data.updated ?? post.data.date).toISOString(),
+  author: { '@type': 'Person', name: post.data.author },
+  publisher: { '@type': 'Organization', name: siteConfig.name },
+  mainEntityOfPage: url,
+};
+---
+<Layout title={post.data.title} description={post.data.description} type="article" jsonLd={jsonLd}>
+  <div class="wrap">
+    <article class="post">
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        · {post.data.author}{post.data.guest && <span class="badge">Guest post</span>}
+      </p>
+      <Content />
+      <p><a href="/blog/">&larr; All posts</a></p>
+    </article>
+  </div>
+</Layout>
