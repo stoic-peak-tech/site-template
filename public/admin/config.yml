@@ -1,0 +1,48 @@
+# Decap CMS configuration. Field names match src/content.config.ts.
+backend:
+  name: github
+  repo: stoic-peak-tech/site-template   # change per client site
+  branch: main
+  # base_url: https://auth.example.com  # URL of the GitHub OAuth proxy (see README)
+
+# Lets "npx decap-server" edit local files with no login while developing.
+local_backend: true
+
+# Drafts go through a pull request; publishing merges it.
+publish_mode: editorial_workflow
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: faq
+    label: FAQ
+    folder: src/content/faq
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, question]
+    fields:
+      - { label: Question, name: question, widget: string }
+      - { label: Order, name: order, widget: number, value_type: int, hint: "Lower numbers appear first." }
+      - { label: Category, name: category, widget: string, required: false }
+      - { label: Answer, name: body, widget: markdown }
+
+  - name: blog
+    label: Blog posts
+    folder: src/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}-{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Summary, name: description, widget: text, hint: "One or two sentences shown in lists and search results." }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Author, name: author, widget: string, default: "Fieldstone Studio" }
+      - { label: Guest post, name: guest, widget: boolean, default: false }
+      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Body, name: body, widget: markdown }
