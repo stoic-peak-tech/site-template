@@ -47,3 +47,11 @@ The workflow in `.github/workflows/deploy.yml` builds and deploys on every push 
 ## Roadmap
 
 Phase 2 adds a submit-and-approve flow so guests can submit posts for review and the owner can approve them and edit the FAQ without touching code.
+
+## Editing content in the browser (Decap CMS)
+
+`/admin` is a browser editor for the FAQ and blog (config in `public/admin/config.yml`). Saving creates a pull request; publishing merges it and the site redeploys.
+
+- **Local use, no login:** run `npx decap-server` in one terminal and `npm run dev` in another, then open `/admin`.
+- **On the live site:** GitHub login needs a small OAuth proxy (a GitHub OAuth App plus a serverless handler). Set its URL as `base_url` in `config.yml`. Editors need a GitHub account with write access to the repo.
+- For a new client, change `repo` in `config.yml` and update the fields if you change the content schema.
