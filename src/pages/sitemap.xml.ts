@@ -9,6 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   if (siteConfig.features.blog) {
     paths.push('/blog/');
     for (const p of await getPosts()) paths.push(`/blog/${p.id}/`);
+    if (siteConfig.features.submissions) paths.push('/submit/');
   }
   const body = paths
     .sort()

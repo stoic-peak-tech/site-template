@@ -21,6 +21,13 @@ export const siteConfig = {
   features: {
     faq: true,
     blog: true,
+    // Guest post form at /submit/. Needs the Worker's /submit route plus a Turnstile site key.
+    submissions: false,
+  },
+
+  submissions: {
+    endpoint: 'https://decap-oauth.stoicpeak.workers.dev/submit',
+    turnstileSiteKey: '0x4AAAAAAGdT0buRZrQ22UHM', // public key from Cloudflare Turnstile
   },
 
   credit: { text: 'Website by Stoic Peak Tech', href: 'https://stoicpeaktech.com' },

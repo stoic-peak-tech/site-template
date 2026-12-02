@@ -4,3 +4,4 @@ compatibility_date = "2026-12-01"
 
 [vars]
 ALLOWED_ORIGINS = "https://demo.stoicpeaktech.com"
+GITHUB_REPO = "stoic-peak-tech/site-template"

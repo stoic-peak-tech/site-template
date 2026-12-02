@@ -18,3 +18,17 @@ Lets editors log in to `/admin` with GitHub. One Worker can serve several sites:
 4. In `public/admin/config.yml`, set `base_url: https://decap-oauth.<your-subdomain>.workers.dev`.
 
 The client secret is stored only as a Worker secret. Never commit it.
+
+## Guest post submissions (`/submit`)
+
+Creates an unpublished pending post (a pull request) that shows up in Decap's Workflow tab.
+
+1. Create a Cloudflare Turnstile widget (Managed mode) for the site's hostname. The site key goes in `src/site.config.ts`.
+2. Create a fine-grained GitHub token for this repo only, with Contents and Pull requests set to read and write.
+3. Set `GITHUB_REPO` under `[vars]` in `wrangler.toml`, then:
+   ```sh
+   npx wrangler secret put GITHUB_REPO_TOKEN
+   npx wrangler secret put TURNSTILE_SECRET
+   npx wrangler deploy
+   ```
+4. Set `features.submissions: true` in `src/site.config.ts`.

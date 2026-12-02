@@ -1,11 +1,13 @@
 // GitHub OAuth proxy for Decap CMS, for Cloudflare Workers.
-// Routes: /auth (start login), /callback (finish login).
+// Routes: /auth (start login), /callback (finish login), /submit (guest post form).
 // Settings (Worker variables/secrets):
 //   GITHUB_CLIENT_ID      GitHub OAuth App client ID
 //   GITHUB_CLIENT_SECRET  GitHub OAuth App client secret (secret)
 //   ALLOWED_ORIGINS       Comma-separated site origins allowed to receive the token,
 //                         e.g. "https://demo.stoicpeaktech.com"
 //   GITHUB_SCOPE          Optional. Defaults to "public_repo,user".
+
+import { handleSubmit } from './submit.js';
 
 const GITHUB = 'https://github.com';
 
@@ -113,6 +115,7 @@ async function handleCallback(request, env) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname === '/submit') return handleSubmit(request, env);
     if (request.method !== 'GET') return page('Method not allowed', 405);
     if (pathname === '/auth') return handleAuth(request, env);
     if (pathname === '/callback') return handleCallback(request, env);

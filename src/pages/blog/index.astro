@@ -9,6 +9,9 @@ const posts = await getPosts();
 <Layout title="Blog" description={`News, tips and guest posts from ${siteConfig.name}.`}>
   <div class="wrap">
     <h1>Blog</h1>
+    {siteConfig.features.submissions && (
+      <p>Have something to share? <a href="/submit/">Submit a guest post</a>. We review every post before it goes live.</p>
+    )}
     <div class="cards">{posts.map((p) => <PostCard post={p} />)}</div>
   </div>
 </Layout>

@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../site.config';
+if (!siteConfig.features.submissions || !siteConfig.features.blog) return Astro.rewrite('/404');
+const { endpoint, turnstileSiteKey } = siteConfig.submissions;
+---
+<Layout title="Submit a guest post" description={`Share a post with the ${siteConfig.name} community. Every post is reviewed before it is published.`}>
+  <div class="wrap">
+    <div class="prose">
+      <h1>Submit a guest post</h1>
+      <p>Write a post for our blog. We read every submission and may edit it before it goes live. Plain text works fine, and Markdown is supported. HTML is not.</p>
+      <form id="submit-form" data-endpoint={endpoint} novalidate>
+        <label>Title<input name="title" required maxlength="120" /></label>
+        <label>Your name<input name="name" required maxlength="80" autocomplete="name" /></label>
+        <label>Short summary<textarea name="summary" required maxlength="200" rows="2"></textarea></label>
+        <label>Your post<textarea name="body" required maxlength="10000" rows="12"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+        <button class="btn" type="submit">Send for review</button>
+        <p id="submit-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script>
+    const form = document.getElementById('submit-form') as HTMLFormElement;
+    const status = document.getElementById('submit-status') as HTMLElement;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = form.querySelector('button') as HTMLButtonElement;
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      status.textContent = 'Sending…';
+      button.disabled = true;
+      try {
+        const res = await fetch(form.dataset.endpoint as string, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, turnstileToken: data['cf-turnstile-response'] }),
+        });
+        const result = await res.json().catch(() => ({ ok: false, error: 'Something went wrong. Please try again.' }));
+        if (result.ok) {
+          form.reset();
+          status.textContent = 'Thank you! Your post was sent for review.';
+        } else {
+          status.textContent = result.error || 'Something went wrong. Please try again.';
+          button.disabled = false;
+        }
+      } catch {
+        status.textContent = 'Something went wrong. Please try again.';
+        button.disabled = false;
+      }
+    });
+  </script>
+</Layout>
