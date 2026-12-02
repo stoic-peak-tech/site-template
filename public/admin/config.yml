@@ -3,7 +3,7 @@ backend:
   name: github
   repo: stoic-peak-tech/site-template   # change per client site
   branch: main
-  # base_url: https://auth.example.com  # URL of the GitHub OAuth proxy (see README)
+  base_url: https://decap-oauth.stoicpeak.workers.dev  # GitHub OAuth proxy (workers/decap-oauth)
 
 # Lets "npx decap-server" edit local files with no login while developing.
 local_backend: true
