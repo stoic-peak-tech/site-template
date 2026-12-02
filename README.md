@@ -29,10 +29,11 @@ Requires Node 22.23.4 or newer.
 
 **FAQ:** one Markdown file per question in `src/content/faq`. Front matter: `question`, `order`, optional `category`. The body is the answer. The FAQ page includes `FAQPage` structured data.
 
-**Blog:** one Markdown file per post in `src/content/blog`. Front matter: `title`, `description`, `date`, optional `author`, `guest`, `draft`, `tags`, `updated`.
+**Blog:** one Markdown file per post in `src/content/blog`. Front matter: `title`, `description`, `date`, optional `author`, `guest`, `tags`, `updated` (and `draft`, for hand-edited files).
 
 - `guest: true` shows a "Guest post" label.
-- `draft: true` keeps the post out of the site, sitemap and search results. Approving a post means flipping `draft` to `false`.
+- Posts that are saved but not yet published in the editor (the editorial workflow's draft and review stages) are not on the site. Publishing a post makes it live. There is no separate "hidden" switch in the editor.
+- `draft: true` still works if you edit a file by hand: the post is kept out of the site, sitemap and search results.
 
 Blog posts include `BlogPosting` structured data.
 

@@ -43,6 +43,5 @@ collections:
       - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Author, name: author, widget: string, default: "Fieldstone Studio" }
       - { label: Guest post, name: guest, widget: boolean, default: false }
-      - { label: Draft (hidden from the site), name: draft, widget: boolean, default: false }
       - { label: Tags, name: tags, widget: list, required: false }
       - { label: Body, name: body, widget: markdown }
