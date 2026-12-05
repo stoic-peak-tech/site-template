@@ -3,6 +3,10 @@ main = "index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-ALLOWED_ORIGINS = "https://demo.stoicpeaktech.com"
-GITHUB_REPO = "stoic-peak-tech/site-template"
-SITE_TIMEZONE = "America/New_York"
+# Each site this Worker serves: its origin, GitHub repo and time zone.
+SITES = '''
+{
+  "https://demo.stoicpeaktech.com": { "repo": "stoic-peak-tech/site-template", "timezone": "America/New_York" },
+  "https://peakeverydayfitness.com": { "repo": "stoic-peak-tech/peakeverydayfitness-site", "timezone": "America/New_York" }
+}
+'''

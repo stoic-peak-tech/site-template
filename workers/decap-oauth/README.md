@@ -1,6 +1,6 @@
 # Decap OAuth proxy (Cloudflare Worker)
 
-Lets editors log in to `/admin` with GitHub. One Worker can serve several sites: list each site's origin in `ALLOWED_ORIGINS`, comma-separated.
+Lets editors log in to `/admin` with GitHub. One Worker can serve several sites: list each site in the `SITES` variable in `wrangler.toml` (origin, GitHub repo and time zone). The fine-grained `GITHUB_REPO_TOKEN` must have access to every listed repo.
 
 ## Setup
 
@@ -25,7 +25,7 @@ Creates an unpublished pending post (a pull request) that shows up in Decap's Wo
 
 1. Create a Cloudflare Turnstile widget (Managed mode) for the site's hostname. The site key goes in `src/site.config.ts`.
 2. Create a fine-grained GitHub token for this repo only, with Contents and Pull requests set to read and write.
-3. Set `GITHUB_REPO` under `[vars]` in `wrangler.toml`, then:
+3. Edit `SITES` under `[vars]` in `wrangler.toml`, then:
    ```sh
    npx wrangler secret put GITHUB_REPO_TOKEN
    npx wrangler secret put TURNSTILE_SECRET

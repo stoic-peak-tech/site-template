@@ -1,10 +1,12 @@
 // Guest post submissions: validates a form post, checks Turnstile, and opens a pull
 // request that Decap CMS shows in its editorial workflow ("Workflow" tab) for review.
 //
-// Settings: GITHUB_REPO (owner/name), GITHUB_REPO_TOKEN (secret; fine-grained token,
-// this repo only, Contents + Pull requests: read/write), TURNSTILE_SECRET (secret),
-// ALLOWED_ORIGINS, optional SUBMIT_BRANCH (default "main"), optional SITE_TIMEZONE
-// (IANA name, default "America/New_York") used to date posts in the site's local time.
+// Settings: SITES (see sites.js: each site's origin, repo and time zone),
+// GITHUB_REPO_TOKEN (secret; fine-grained token for those repos only, Contents + Pull
+// requests: read/write), TURNSTILE_SECRET (secret), optional SUBMIT_BRANCH (default "main").
+// Posts are dated in the site's time zone (IANA name; default "America/New_York").
+
+import { siteFor } from './sites.js';
 
 const LIMITS = { title: 120, name: 80, summary: 200, body: 10000 };
 const GH = 'https://api.github.com';
@@ -89,8 +91,7 @@ async function verifyTurnstile(env, token, ip) {
 }
 
 function corsHeaders(origin, env) {
-  const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  if (!allowed.includes(origin)) return null;
+  if (!siteFor(env, origin)) return null;
   return { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' };
 }
 
@@ -117,15 +118,16 @@ export async function handleSubmit(request, env) {
   if (!(await verifyTurnstile(env, input.turnstileToken, request.headers.get('CF-Connecting-IP')))) {
     return json({ ok: false, error: 'Spam check failed. Please reload and try again.' }, 400, cors);
   }
-  if (!env.GITHUB_REPO || !env.GITHUB_REPO_TOKEN) return json({ ok: false, error: 'Submissions are not set up yet.' }, 500, cors);
+  const site = siteFor(env, origin);
+  const repo = site.repo;
+  if (!repo || !env.GITHUB_REPO_TOKEN) return json({ ok: false, error: 'Submissions are not set up yet.' }, 500, cors);
 
   const now = new Date();
-  const date = localDate(now, env.SITE_TIMEZONE);
+  const date = localDate(now, site.timezone);
   const rand = Array.from(crypto.getRandomValues(new Uint8Array(2)), (b) => b.toString(16).padStart(2, '0')).join('');
   const slug = `${date.slice(0, 4)}-${slugify(check.value.title)}-${rand}`;
   const branch = `cms/blog/${slug}`;
   const base = env.SUBMIT_BRANCH || 'main';
-  const repo = env.GITHUB_REPO;
 
   try {
     const ref = await gh(env, `/repos/${repo}/git/ref/heads/${base}`);

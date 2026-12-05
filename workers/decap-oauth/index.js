@@ -3,20 +3,14 @@
 // Settings (Worker variables/secrets):
 //   GITHUB_CLIENT_ID      GitHub OAuth App client ID
 //   GITHUB_CLIENT_SECRET  GitHub OAuth App client secret (secret)
-//   ALLOWED_ORIGINS       Comma-separated site origins allowed to receive the token,
-//                         e.g. "https://demo.stoicpeaktech.com"
+//   SITES                 JSON map of site origin -> { repo, timezone } (see sites.js).
+//                         Origins listed here may receive the login token.
 //   GITHUB_SCOPE          Optional. Defaults to "public_repo,user".
 
 import { handleSubmit } from './submit.js';
+import { allowedOrigins } from './sites.js';
 
 const GITHUB = 'https://github.com';
-
-function allowedOrigins(env) {
-  return String(env.ALLOWED_ORIGINS || '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
 
 function randomState() {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
