@@ -3,10 +3,16 @@
 //
 // Settings: GITHUB_REPO (owner/name), GITHUB_REPO_TOKEN (secret; fine-grained token,
 // this repo only, Contents + Pull requests: read/write), TURNSTILE_SECRET (secret),
-// ALLOWED_ORIGINS, optional SUBMIT_BRANCH (default "main").
+// ALLOWED_ORIGINS, optional SUBMIT_BRANCH (default "main"), optional SITE_TIMEZONE
+// (IANA name, default "America/New_York") used to date posts in the site's local time.
 
 const LIMITS = { title: 120, name: 80, summary: 200, body: 10000 };
 const GH = 'https://api.github.com';
+
+// Today's date (YYYY-MM-DD) in the given time zone, not UTC.
+export function localDate(now, timeZone) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: timeZone || 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
 
 export function slugify(s) {
   return String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
@@ -114,9 +120,9 @@ export async function handleSubmit(request, env) {
   if (!env.GITHUB_REPO || !env.GITHUB_REPO_TOKEN) return json({ ok: false, error: 'Submissions are not set up yet.' }, 500, cors);
 
   const now = new Date();
-  const date = now.toISOString().slice(0, 10);
+  const date = localDate(now, env.SITE_TIMEZONE);
   const rand = Array.from(crypto.getRandomValues(new Uint8Array(2)), (b) => b.toString(16).padStart(2, '0')).join('');
-  const slug = `${now.getUTCFullYear()}-${slugify(check.value.title)}-${rand}`;
+  const slug = `${date.slice(0, 4)}-${slugify(check.value.title)}-${rand}`;
   const branch = `cms/blog/${slug}`;
   const base = env.SUBMIT_BRANCH || 'main';
   const repo = env.GITHUB_REPO;
