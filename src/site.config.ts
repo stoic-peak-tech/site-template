@@ -22,7 +22,7 @@ export const siteConfig = {
     faq: true,
     blog: true,
     // Guest post form at /submit/. Needs the Worker's /submit route plus a Turnstile site key.
-    submissions: false,
+    submissions: true,
   },
 
   submissions: {
