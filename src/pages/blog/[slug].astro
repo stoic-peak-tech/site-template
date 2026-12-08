@@ -3,7 +3,8 @@ import { render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import { siteConfig } from '../../site.config';
-import { getPosts, formatDate } from '../../lib/content';
+import CraftArt from '../../components/CraftArt.astro';
+import { getPosts, formatDate, craftFor } from '../../lib/content';
 
 export const getStaticPaths = (async () => {
   if (!siteConfig.features.blog) return [];
@@ -27,15 +28,21 @@ const jsonLd = {
 };
 ---
 <Layout title={post.data.title} description={post.data.description} type="article" jsonLd={jsonLd}>
-  <div class="wrap">
+  <div class="wrap page">
     <article class="post">
-      <h1>{post.data.title}</h1>
-      <p class="meta">
-        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-        · {post.data.author}{post.data.guest && <span class="badge">Guest post</span>}
-      </p>
-      <Content />
-      <p><a href="/blog/">&larr; All posts</a></p>
+      <header>
+        <div class="post-top">
+          <span class="swatch" aria-hidden="true"><CraftArt craft={craftFor(post)} uid="post" /></span>
+          <p class="meta">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <span>{post.data.author}</span>
+            {post.data.guest && <span class="badge">Guest post</span>}
+          </p>
+        </div>
+        <h1>{post.data.title}</h1>
+      </header>
+      <div class="prose-body"><Content /></div>
+      <p><a class="back" href="/blog/">Back to all posts</a></p>
     </article>
   </div>
 </Layout>

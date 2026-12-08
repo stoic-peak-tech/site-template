@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CraftArt from './CraftArt.astro';
+import { formatDate, craftFor } from '../lib/content';
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+---
+<li class="post-row">
+  <span class="swatch" aria-hidden="true"><CraftArt craft={craftFor(post)} uid={post.id} /></span>
+  <div>
+    <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+    <p class="meta">
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <span>{post.data.author}</span>
+      {post.data.guest && <span class="badge">Guest post</span>}
+    </p>
+    <p>{post.data.description}</p>
+  </div>
+</li>

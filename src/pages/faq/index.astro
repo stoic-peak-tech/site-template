@@ -16,8 +16,13 @@ const jsonLd = {
 };
 ---
 <Layout title="Frequently asked questions" description={`Answers to common questions about ${siteConfig.name}.`} jsonLd={jsonLd}>
-  <div class="wrap">
-    <h1>Frequently asked questions</h1>
-    <FaqList />
+  <div class="wrap page">
+    <div class="split">
+      <div class="intro">
+        <h1>Frequently asked questions</h1>
+        <p>Can't find your answer? Email us at <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
+      </div>
+      <FaqList />
+    </div>
   </div>
 </Layout>

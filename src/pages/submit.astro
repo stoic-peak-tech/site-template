@@ -5,7 +5,7 @@ if (!siteConfig.features.submissions || !siteConfig.features.blog) return Astro.
 const { endpoint, turnstileSiteKey } = siteConfig.submissions;
 ---
 <Layout title="Submit a guest post" description={`Share a post with the ${siteConfig.name} community. Every post is reviewed before it is published.`}>
-  <div class="wrap">
+  <div class="wrap page">
     <div class="prose">
       <h1>Submit a guest post</h1>
       <p>Write a post for our blog. We read every submission and may edit it before it goes live. Plain text works fine, and Markdown is supported. HTML is not.</p>

@@ -16,7 +16,7 @@ Requires Node 22.23.4 or newer.
 ## Make it a client site
 
 1. **Identity:** edit `src/site.config.ts` (name, tagline, description, production `url`, email).
-2. **Look:** edit the variables in `src/styles/theme.css` (colors, fonts, radius, widths). Nothing else needs to change for a reskin.
+2. **Look:** edit the variables in `src/styles/theme.css` (colors, fonts, radius, widths). Fonts are self-hosted npm packages imported in `src/layouts/Layout.astro`; to change them, install new `@fontsource` packages and update the imports and the two font variables. The home page copy and the three craft drawings (`src/components/CraftArt.astro`) belong to the fictional demo studio, so replace them for a real client.
 3. **Go live:** set `demo: false` in `src/site.config.ts`. That removes the demo banner and the `noindex` tag, and makes `robots.txt` allow crawling and list the sitemap.
 4. **Domain:** replace `public/CNAME` with the client's domain.
 5. **Content:** replace the sample files in `src/content/faq` and `src/content/blog`, and rewrite `src/pages/index.astro`.

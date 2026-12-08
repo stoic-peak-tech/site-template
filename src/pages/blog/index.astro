@@ -1,17 +1,17 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import PostCard from '../../components/PostCard.astro';
+import PostRow from '../../components/PostRow.astro';
 import { siteConfig } from '../../site.config';
 import { getPosts } from '../../lib/content';
 if (!siteConfig.features.blog) return Astro.rewrite('/404');
 const posts = await getPosts();
 ---
 <Layout title="Blog" description={`News, tips and guest posts from ${siteConfig.name}.`}>
-  <div class="wrap">
+  <div class="wrap page">
     <h1>Blog</h1>
     {siteConfig.features.submissions && (
-      <p>Have something to share? <a href="/submit/">Submit a guest post</a>. We review every post before it goes live.</p>
+      <p class="prose">Have something to share? <a href="/submit/">Submit a guest post</a>. We review every post before it goes live.</p>
     )}
-    <div class="cards">{posts.map((p) => <PostCard post={p} />)}</div>
+    <ul class="posts">{posts.map((p) => <PostRow post={p} />)}</ul>
   </div>
 </Layout>

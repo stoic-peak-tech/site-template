@@ -1,25 +1,56 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PostCard from '../components/PostCard.astro';
+import CraftArt from '../components/CraftArt.astro';
+import PostRow from '../components/PostRow.astro';
 import { siteConfig } from '../site.config';
 import { getPosts } from '../lib/content';
-const latest = siteConfig.features.blog ? (await getPosts()).slice(0, 2) : [];
+const latest = siteConfig.features.blog ? (await getPosts()).slice(0, 3) : [];
+// Demo copy for the fictional studio. Replace these when reskinning for a client.
+const crafts = [
+  { craft: 'clay', name: 'Pottery', text: 'Throw on the wheel, glaze, and take home what you fire.' },
+  { craft: 'cloth', name: 'Weaving', text: 'Set up a small loom and finish a scarf in a few sessions.' },
+  { craft: 'wood', name: 'Woodworking', text: 'Learn to cut and fit joints with hand tools.' },
+] as const;
 ---
 <Layout>
   <div class="wrap">
     <section class="hero">
-      <h1>{siteConfig.name}</h1>
-      <p>Small classes in pottery, weaving, and woodworking, for people who want to make something with their hands.</p>
-      <p>
+      <h1>Make something with your hands.</h1>
+      <p class="lede">{siteConfig.name} teaches pottery, weaving and woodworking in small evening classes. No experience needed, and the tools are provided.</p>
+      <div class="actions">
         {siteConfig.features.faq && <a class="btn" href="/faq/">Read the FAQ</a>}
-      </p>
+        {siteConfig.features.blog && <a class="btn alt" href="/blog/">Read the blog</a>}
+      </div>
+      <ul class="crafts">
+        {crafts.map((c) => (
+          <li class="craft">
+            <span class="arch"><CraftArt craft={c.craft} uid={`hero-${c.craft}`} /></span>
+            <h2>{c.name}</h2>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
     {latest.length > 0 && (
-      <section>
-        <h2>From the blog</h2>
-        <div class="cards">{latest.map((p) => <PostCard post={p} />)}</div>
-        <p><a href="/blog/">All posts</a></p>
+      <section class="section">
+        <div class="section-head">
+          <h2>From the blog</h2>
+          <a href="/blog/">All posts</a>
+        </div>
+        <ul class="posts">{latest.map((p) => <PostRow post={p} />)}</ul>
       </section>
     )}
   </div>
+  {siteConfig.features.faq && (
+    <section class="band">
+      <div class="wrap">
+        <h2>Not sure where to start?</h2>
+        <p>Our FAQ covers class sizes, what to bring and how booking works.</p>
+        <div class="actions">
+          <a class="btn gold" href="/faq/">Read the FAQ</a>
+          {siteConfig.features.submissions && siteConfig.features.blog && <a class="btn alt" href="/submit/">Write a guest post</a>}
+        </div>
+      </div>
+    </section>
+  )}
 </Layout>
