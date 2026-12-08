@@ -7,6 +7,7 @@ compatibility_date = "2026-12-01"
 SITES = '''
 {
   "https://demo.stoicpeaktech.com": { "repo": "stoic-peak-tech/site-template", "timezone": "America/New_York" },
-  "https://peakeverydayfitness.com": { "repo": "stoic-peak-tech/peakeverydayfitness-site", "timezone": "America/New_York" }
+  "https://peakeverydayfitness.com": { "repo": "stoic-peak-tech/peakeverydayfitness-site", "timezone": "America/New_York" },
+  "https://solidrock.stoicpeaktech.com": { "repo": "stoic-peak-tech/solidrock-demo", "timezone": "America/New_York" }
 }
 '''
